@@ -1,3 +1,4 @@
+# Lo manda robert-flo/pj-template-arch (plantillas/hijo/workflows/ci.yml); no lo edites en el hijo.
 name: ci
 on: [push, pull_request]
 
@@ -13,15 +14,17 @@ jobs:
       - name: Install tools
         run: |
           set -Eeuo pipefail
-          pacman -Syu --noconfirm --needed git
+          pacman -Syu --noconfirm --needed git shellcheck
 
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate PKGBUILD and .SRCINFO
+      - name: Validate PKGBUILD, .SRCINFO and scripts
         run: |
           set -Eeuo pipefail
-          bash -n PKGBUILD
+          bash -n PKGBUILD scripts/*.sh tests/*.sh
+          shellcheck -S warning scripts/*.sh tests/*.sh
+          bash tests/*.sh
           useradd --create-home builder
           chown -R builder:builder "$GITHUB_WORKSPACE"
           su builder --shell /bin/bash --command "cd '$GITHUB_WORKSPACE' && makepkg --printsrcinfo" > /tmp/generated.SRCINFO

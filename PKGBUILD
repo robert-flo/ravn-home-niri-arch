@@ -13,7 +13,7 @@ optdepends=(
   'matugen: generador de paletas dinamicas'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('445e40ed2e2474b7b5c8e235e199e1717f2e8d825d5a4e59e3daed507bb45f6e')
+sha256sums=('925c40980e569f442dd206712a06d13386c3a4b6a279b9860b1cc275b81614b8')
 
 package() {
   local src="${srcdir}/${pkgname}-${pkgver}"
